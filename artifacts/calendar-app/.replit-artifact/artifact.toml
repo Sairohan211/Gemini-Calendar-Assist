@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Calendar App"
+description = "A Google Calendar clone with a Gemini AI assistant. Users can create, edit, and manage calendar events across day/week/month views, with an AI chat panel powered by Gemini to help schedule events, suggest times, and answer scheduling questions."
+version = "1.0.0"
+id = "artifacts/calendar-app"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22043
+
+[services.development]
+run = "pnpm --filter @workspace/calendar-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/calendar-app", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/calendar-app/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22043"
+BASE_PATH = "/"
